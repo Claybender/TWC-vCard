@@ -190,6 +190,71 @@
       margin-top: 0.4rem;
     }
 
+    .preview-row {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .preview-btn {
+      display: inline-block;
+      padding: 0.65rem 1.25rem;
+      background: var(--color-primary);
+      color: var(--color-white);
+      font-family: 'Roboto', sans-serif;
+      font-weight: 500;
+      font-size: 0.88rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .preview-btn:hover {
+      background: #334260;
+      text-decoration: none;
+    }
+
+    .preview-btn.secondary {
+      background: transparent;
+      color: var(--color-primary);
+      border: 2px solid var(--color-primary);
+    }
+
+    .preview-btn.secondary:hover {
+      background: #EEF3FA;
+    }
+
+    .impl-option {
+      background: var(--color-white);
+      border: 1px solid #DDE5F0;
+      border-left: 4px solid var(--color-accent);
+      border-radius: 0 10px 10px 0;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .impl-option h3 {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--color-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .impl-option p {
+      font-size: 0.9rem;
+      color: var(--color-secondary-text);
+      margin-bottom: 0.4rem;
+    }
+
+    .download-note {
+      background: #EEF3FA;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      font-size: 0.92rem;
+      color: var(--color-secondary-text);
+    }
+
     footer {
       margin-top: 3rem;
       padding-top: 1rem;
@@ -209,6 +274,15 @@
         It can be added to the existing WordPress site as a custom page or linked from the nav/footer.
       </p>
     </div>
+
+    <section aria-labelledby="preview-heading">
+      <h2 id="preview-heading">Live Preview</h2>
+      <p>Review each page before integrating with the TWC website.</p>
+      <div class="preview-row">
+        <a href="index.html" class="preview-btn" target="_blank" rel="noopener noreferrer">View Patient Landing Page &rarr;</a>
+        <a href="qr.html" class="preview-btn secondary" target="_blank" rel="noopener noreferrer">View QR Print Page &rarr;</a>
+      </div>
+    </section>
 
     <section aria-labelledby="files-heading">
       <h2 id="files-heading">Files in this package</h2>
@@ -242,6 +316,31 @@
           </tr>
         </tbody>
       </table>
+    </section>
+
+    <section aria-labelledby="implementation-heading">
+      <h2 id="implementation-heading">Implementation Guide</h2>
+      <p>Two options for integrating this into the existing TWC WordPress site:</p>
+      <div class="impl-option">
+        <h3>Option A &mdash; Link to the hosted page (recommended, simplest)</h3>
+        <p>Add a hyperlink to <code>https://twc-vcard.vercel.app</code> in the existing WordPress site nav or footer. No code changes to WordPress required &mdash; this is a standalone hosted page that lives outside WordPress entirely.</p>
+        <p>Example footer copy: <em>"Save our contact info &rarr;"</em> or <em>"Add to Contacts"</em></p>
+      </div>
+      <div class="impl-option">
+        <h3>Option B &mdash; Integrate into WordPress natively</h3>
+        <p>Copy <code>index.html</code> and <code>contact.vcf</code> into the WordPress theme as a custom page template. This hosts the page on the TWC domain (<code>wellnesscollectiveal.com/contact-card</code>) for full native integration.</p>
+        <ul>
+          <li>Create a new WordPress page template from <code>index.html</code> (wrap in the theme's header/footer if desired, or deploy as a full-page override)</li>
+          <li>Upload <code>contact.vcf</code> to the WordPress Media Library and update the download link in the template to point to the uploaded file URL</li>
+          <li>Update <code>LANDING_URL</code> in <code>qr.html</code> to the new WordPress page URL, then regenerate and reprint the QR code</li>
+        </ul>
+      </div>
+
+      <div class="download-note">
+        <strong>Download the full package:</strong> Clone or download a ZIP from the GitHub repository at
+        <a href="https://github.com/Claybender/TWC-vCard" target="_blank" rel="noopener noreferrer">github.com/Claybender/TWC-vCard</a>.
+        All source files are on the <code>main</code> branch.
+      </div>
     </section>
 
     <section aria-labelledby="colors-heading">

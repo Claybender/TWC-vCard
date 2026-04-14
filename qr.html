@@ -118,6 +118,20 @@
       background: #334260;
     }
 
+    .handoff-link {
+      display: block;
+      margin-top: 1rem;
+      font-size: 0.78rem;
+      color: var(--color-muted);
+      text-decoration: none;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    .handoff-link:hover {
+      color: var(--color-secondary-text);
+      text-decoration: underline;
+    }
+
     @media print {
       body {
         background: #ffffff;
@@ -135,6 +149,10 @@
       }
 
       .print-btn {
+        display: none;
+      }
+
+      .handoff-link {
         display: none;
       }
 
@@ -167,6 +185,7 @@
     <p class="contact-line">(251) 480-0070 &middot; info@wellnesscollectiveal.com</p>
     <p class="website-line">www.wellnesscollectiveal.com</p>
     <button class="print-btn" onclick="window.print()">Print this page</button>
+    <a href="handoff.html" class="handoff-link">Handoff Guide</a>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
