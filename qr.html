@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TWC QR Code | The Wellness Collective</title>
+  <link rel="icon" type="image/png" href="https://www.wellnesscollectiveal.com/wp-content/uploads/2023/05/cropped-favicon-32x32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --color-primary: #3F4F6F;
+      --color-accent: #BDD0E9;
+      --color-bg: #F8F9F9;
+      --color-text: #333333;
+      --color-muted: #A3A4A6;
+      --color-secondary-text: #5D5B5C;
+      --color-white: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .card {
+      background: var(--color-white);
+      border-radius: 16px;
+      box-shadow: 0 4px 32px rgba(63, 79, 111, 0.13);
+      padding: 2.5rem 2rem;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      border-top: 5px solid var(--color-accent);
+    }
+
+    .logo {
+      max-width: 200px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto 1.5rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--color-primary);
+      margin-bottom: 1.75rem;
+      line-height: 1.3;
+    }
+
+    #qrcode {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.75rem;
+    }
+
+    #qrcode canvas,
+    #qrcode img {
+      display: block;
+      margin: 0 auto;
+    }
+
+    .practice-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--color-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-line {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.9rem;
+      color: var(--color-secondary-text);
+      margin-bottom: 0.3rem;
+    }
+
+    .website-line {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.85rem;
+      color: var(--color-muted);
+    }
+
+    .print-btn {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.65rem 1.5rem;
+      background: var(--color-primary);
+      color: var(--color-white);
+      font-family: 'Roboto', sans-serif;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .print-btn:hover {
+      background: #334260;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+        display: block;
+      }
+
+      .card {
+        box-shadow: none;
+        border-radius: 0;
+        border-top: none;
+        max-width: 100%;
+        padding: 1rem;
+        margin: 0 auto;
+      }
+
+      .print-btn {
+        display: none;
+      }
+
+      * {
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      h2, .practice-name {
+        color: #000000 !important;
+      }
+
+      .contact-line, .website-line {
+        color: #333333 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img
+      class="logo"
+      src="https://www.wellnesscollectiveal.com/wp-content/uploads/2023/05/TWC_logo-with-copy-2.png"
+      alt="The Wellness Collective"
+    />
+    <h2>Scan to save our contact info</h2>
+    <div id="qrcode" role="img" aria-label="QR code linking to The Wellness Collective contact page"></div>
+    <p class="practice-name">The Wellness Collective</p>
+    <p class="contact-line">(251) 480-0070 &middot; info@wellnesscollectiveal.com</p>
+    <p class="website-line">www.wellnesscollectiveal.com</p>
+    <button class="print-btn" onclick="window.print()">Print this page</button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script>
+    const LANDING_URL = "https://twc-vcard.vercel.app";
+
+    new QRCode(document.getElementById("qrcode"), {
+      text: LANDING_URL,
+      width: 300,
+      height: 300,
+      colorDark: "#000000",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  </script>
+</body>
+</html>

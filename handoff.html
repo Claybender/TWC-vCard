@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TWC vCard — Web Company Handoff</title>
+  <link rel="icon" type="image/png" href="https://www.wellnesscollectiveal.com/wp-content/uploads/2023/05/cropped-favicon-32x32.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --color-primary: #3F4F6F;
+      --color-accent: #BDD0E9;
+      --color-bg: #F8F9F9;
+      --color-text: #333333;
+      --color-muted: #A3A4A6;
+      --color-secondary-text: #5D5B5C;
+      --color-white: #FFFFFF;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.65;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .page-header {
+      border-bottom: 3px solid var(--color-accent);
+      padding-bottom: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.9rem;
+      color: var(--color-primary);
+      margin-bottom: 0.6rem;
+    }
+
+    .intro {
+      font-size: 0.97rem;
+      color: var(--color-secondary-text);
+      max-width: 640px;
+    }
+
+    section {
+      margin-bottom: 2.5rem;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid #DDE5F0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    thead th {
+      text-align: left;
+      font-weight: 500;
+      color: var(--color-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.5rem 0.75rem;
+      border-bottom: 1px solid #DDE5F0;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #EEF3FA;
+    }
+
+    tbody td {
+      padding: 0.65rem 0.75rem;
+      vertical-align: top;
+    }
+
+    td:first-child {
+      font-family: 'Roboto', monospace;
+      font-size: 0.88rem;
+      color: var(--color-primary);
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    code, pre {
+      font-family: 'Roboto Mono', 'Courier New', monospace;
+      background: #EDF2F8;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      color: var(--color-primary);
+    }
+
+    pre {
+      padding: 1.1rem 1.25rem;
+      overflow-x: auto;
+      line-height: 1.8;
+      border-left: 3px solid var(--color-accent);
+    }
+
+    code {
+      padding: 0.15em 0.4em;
+    }
+
+    p {
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    a {
+      color: var(--color-primary);
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    ul {
+      padding-left: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    ul li {
+      margin-bottom: 0.35rem;
+    }
+
+    .font-row {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .font-card {
+      background: var(--color-white);
+      border: 1px solid #DDE5F0;
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .font-name {
+      font-weight: 500;
+      margin-bottom: 0.25rem;
+    }
+
+    .font-use {
+      font-size: 0.82rem;
+      color: var(--color-muted);
+    }
+
+    .font-sample-serif {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--color-primary);
+      margin-top: 0.4rem;
+    }
+
+    .font-sample-sans {
+      font-family: 'Roboto', sans-serif;
+      font-size: 1rem;
+      color: var(--color-secondary-text);
+      margin-top: 0.4rem;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid #DDE5F0;
+      font-size: 0.8rem;
+      color: var(--color-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="page-header">
+      <h1>TWC vCard &mdash; Web Company Handoff</h1>
+      <p class="intro">
+        This package contains a standalone vCard landing page for The Wellness Collective.
+        It can be added to the existing WordPress site as a custom page or linked from the nav/footer.
+      </p>
+    </div>
+
+    <section aria-labelledby="files-heading">
+      <h2 id="files-heading">Files in this package</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>index.html</td>
+            <td>Patient-facing vCard landing page. Primary deliverable. Mobile-first, no dependencies.</td>
+          </tr>
+          <tr>
+            <td>contact.vcf</td>
+            <td>vCard file downloaded when patient taps "Add to Contacts." Valid vCard 3.0 format.</td>
+          </tr>
+          <tr>
+            <td>qr.html</td>
+            <td>Print-ready QR code page. Print and display at the practice. QR links to the live landing page.</td>
+          </tr>
+          <tr>
+            <td>handoff.html</td>
+            <td>This document. Reference guide for the web management company.</td>
+          </tr>
+          <tr>
+            <td>README.md</td>
+            <td>Setup and deployment notes for developers and maintainers.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="colors-heading">
+      <h2 id="colors-heading">Brand Colors (CSS Custom Properties)</h2>
+      <pre><code>--color-primary:        #3F4F6F;  /* Dark navy — headings, buttons, accents */
+--color-accent:         #BDD0E9;  /* Light blue — backgrounds, borders */
+--color-bg:             #F8F9F9;  /* Page background */
+--color-text:           #333333;  /* Body text */
+--color-muted:          #A3A4A6;  /* Labels, footer, secondary UI */
+--color-secondary-text: #5D5B5C;  /* Subtitles, supporting text */</code></pre>
+    </section>
+
+    <section aria-labelledby="fonts-heading">
+      <h2 id="fonts-heading">Fonts</h2>
+      <div class="font-row">
+        <div class="font-card">
+          <div class="font-name">Playfair Display</div>
+          <div class="font-use">Headings — weight 700 — via Google Fonts</div>
+          <div class="font-sample-serif">The Wellness Collective</div>
+        </div>
+        <div class="font-card">
+          <div class="font-name">Roboto</div>
+          <div class="font-use">Body &amp; UI — weights 400, 500 — via Google Fonts</div>
+          <div class="font-sample-sans">A Mental Health Center</div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="deployment-heading">
+      <h2 id="deployment-heading">Deployment</h2>
+      <p>
+        Hosted on Vercel at
+        <a href="https://twc-vcard.vercel.app" target="_blank" rel="noopener noreferrer">https://twc-vcard.vercel.app</a>
+        &mdash; zero-config static deploy from the GitHub repo at
+        <a href="https://github.com/Claybender/TWC-vCard" target="_blank" rel="noopener noreferrer">https://github.com/Claybender/TWC-vCard</a>.
+      </p>
+      <p>To update: push to the <code>main</code> branch. Vercel deploys automatically.</p>
+      <p>
+        If the live URL changes after deployment, update the <code>LANDING_URL</code> constant at the top
+        of <code>qr.html</code> and push again to regenerate the QR code.
+      </p>
+    </section>
+
+    <section aria-labelledby="repo-heading">
+      <h2 id="repo-heading">GitHub Repository</h2>
+      <p>
+        <a href="https://github.com/Claybender/TWC-vCard" target="_blank" rel="noopener noreferrer">
+          https://github.com/Claybender/TWC-vCard
+        </a>
+      </p>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 The Wellness Collective. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>
